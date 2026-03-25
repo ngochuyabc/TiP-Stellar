@@ -1,67 +1,82 @@
-# Stellar TipBox
+# Proof of Attendance dApp  
 
-## 1. Giới thiệu
-Stellar TipBox là một ứng dụng phi tập trung cho phép người dùng gửi tiền tip cho người sáng tạo nội dung một cách nhanh chóng với chi phí gần như bằng 0.
-
----
-
-## 2. Vấn đề
-Người sáng tạo nội dung và freelancer gặp khó khăn khi nhận các khoản thanh toán nhỏ từ quốc tế do:
-- Phí giao dịch cao
-- Thời gian xử lý chậm
+Đây là một ứng dụng phi tập trung (dApp) được thiết kế nhằm quản lý quy trình điểm danh trong học tập và các sự kiện. Hệ thống vận hành trên blockchain Stellar, đảm bảo tính minh bạch và khả năng lưu trữ dữ liệu không thể chỉnh sửa.  
 
 ---
 
-## 3. Giải pháp
-Stellar TipBox sử dụng blockchain Stellar để:
-- Gửi tiền gần như tức thì
-- Phí giao dịch cực thấp
-- Minh bạch và không thể thay đổi
+## 1. Giới thiệu  
+
+Ở các hệ thống điểm danh truyền thống, dữ liệu thường được lưu trữ tập trung, nên rất dễ bị can thiệp hoặc gian lận, chẳng hạn như tình trạng điểm danh hộ. Bên cạnh đó, việc kiểm tra lịch sử tham gia thường thiếu minh bạch, gây khó khăn cho quản lý.  
+
+Ứng dụng này sử dụng công nghệ blockchain để ghi lại quá trình điểm danh, đảm bảo dữ liệu luôn bất biến và có thể kiểm chứng một cách công khai.  
 
 ---
 
-## 4. Công nghệ sử dụng
-- Stellar Network 
-- Soroban Smart Contract 
-- HTML, CSS, JavaScript 
+## 2. Mục tiêu  
+
+- Xây dựng hệ thống điểm danh phi tập trung  
+- Triển khai ứng dụng thực tế của smart contract  
+- Đảm bảo dữ liệu luôn bảo mật, minh bạch và đáng tin cậy  
+- Nghiên cứu và áp dụng công nghệ Stellar và Soroban  
 
 ---
 
-## 5. Chức năng chính
-- Gửi tip từ người dùng này đến người dùng khác
-- Lưu tổng số tip toàn hệ thống
-- Theo dõi số tiền tip của từng người dùng
-- Ghi lại sự kiện giao dịch 
+## 3. Công nghệ sử dụng  
+
+### Blockchain  
+- **Stellar Network** (Testnet)  
+- **Soroban Smart Contract**  
+
+### Backend  
+- **Rust**  
+- **soroban-sdk**  
+
+### Frontend  
+- **HTML, CSS, JavaScript**  
+- Dễ dàng mở rộng với **Next.js**  
 
 ---
 
+## 4. Cách hoạt động  
 
-## 6. Kiến trúc hệ thống
-- Frontend: giao diện người dùng, nhập thông tin và gửi giao dịch
-- Smart Contract: xử lý logic và lưu trữ dữ liệu
-- Stellar Network: xác nhận và lưu trữ giao dịch
-
----
-
-## 7. Cách chạy dự án
-
-### 7.1 Frontend
-- Mở file index.html bằng trình duyệt
-
-### 7.2 Smart Contract
-- Biên dịch bằng Soroban CLI
-- Deploy lên Stellar Testnet
+- Admin thiết lập một session (ví dụ: buổi học hoặc sự kiện).  
+- Người dùng kết nối ví của mình và tiến hành check-in.  
+- Thông tin check-in được ghi lại trên blockchain.  
+- Mỗi người chỉ có thể check-in duy nhất một lần cho một session cụ thể.  
 
 ---
 
-## 8. Hướng phát triển
-- Tích hợp ví
-- Lưu lịch sử giao dịch chi tiết
-- Hỗ trợ USDC thay vì XLM
-- Tạo QR code để nhận tip nhanh
-- Xây dựng dashboard thống kê
+## 5. Tính năng chính  
+
+- Tạo session mới.  
+- Thực hiện check-in qua ví điện tử.  
+- Lưu và truy xuất lịch sử điểm danh trên blockchain.  
+- Ngăn chặn tình trạng check-in trùng lặp.  
+- Theo dõi số lần tham gia của từng người dùng.  
 
 ---
 
-## 9. Kết luận
-Stellar TipBox là một giải pháp đơn giản nhưng hiệu quả cho bài toán micropayment. Ứng dụng tận dụng ưu điểm của blockchain Stellar để cung cấp trải nghiệm thanh toán nhanh, rẻ và minh bạch. Ứng dung đã hoàn thành xuất sắc nhiệm vụ do nhóm đề ra 
+## 6. Kiến trúc hệ thống  
+
+User (Wallet)  
+→ Frontend Interface  
+→ Stellar SDK  
+→ Smart Contract (Soroban)  
+→ Stellar Network  
+
+---
+
+## 7. Cấu trúc thư mục  
+
+- **client**: Giao diện người dùng ứng dụng  
+- **contract**: Chứa mã nguồn smart contract  
+
+---
+
+## 8. Hướng dẫn chạy  
+
+### Build smart contract  
+```bash
+cd contract
+stellar contract build
+```  
