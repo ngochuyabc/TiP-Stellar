@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stellar TipBox</title>
+--    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: #020617;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .connect-btn {
+      background: #3b82f6;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .connect-btn:hover {
+      background: #2563eb;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 420px;
+      background: #020617;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    }
+
+    .title {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    /* INPUT */
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-size: 12px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #0f172a;
+      color: white;
+      outline: none;
+    }
+
+    /* BUTTON */
+    .send-btn {
+      width: 100%;
+      padding: 12px;
+      background: #22c55e;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 10px;
+    }
+
+    .send-btn:hover {
+      background: #16a34a;
+    }
+
+    /* WALLET STATUS */
+    .wallet-box {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* RESULT */
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .success {
+      color: #22c55e;
+    }
+
+    .error {
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>💸 Stellar TipBox</h1>
+    <button class="connect-btn" onclick="connectWallet()">Kết nối Ví</button>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="container">
+
+      <div class="title">Gửi Tip</div>
+      <div class="desc">
+        Gửi tiền tip nhanh chóng với phí gần như bằng 0 trên Stellar.
+      </div>
+
+      <!-- INPUT -->
+      <div class="input-group">
+        <label>Địa chỉ người nhận</label>
+        <input type="text" id="receiver" placeholder="G...">
+      </div>
+
+      <div class="input-group">
+        <label>Số tiền (XLM)</label>
+        <input type="number" id="amount" placeholder="1.0">
+      </div>
+
+      <!-- BUTTON -->
+      <button class="send-btn" onclick="sendTip()">Gửi Tip</button>
+
+      <!-- WALLET STATUS -->
+      <div class="wallet-box" id="walletStatus">
+        🔌 Chưa kết nối ví
+      </div>
+
+      <!-- RESULT -->
+      <div class="result" id="result">
+        Transaction hash sẽ hiển thị tại đây...
+      </div>
+
+    </div>
+  </main>
+
+  <!-- JS -->
+  <script>
+    let walletConnected = false;
+
+    function connectWallet() {
+      walletConnected = true;
+      document.getElementById("walletStatus").innerHTML =
+        "✅ Ví đã kết nối: GXXXX...1234";
+    }
+
+    function sendTip() {
+      if (!walletConnected) {
+        document.getElementById("result").innerHTML =
+          "<span class='error'>❌ Vui lòng kết nối ví trước</span>";
+        return;
+      }
+
+      const receiver = document.getElementById("receiver").value;
+      const amount = document.getElementById("amount").value;
+
+      if (!receiver || !amount) {
+        document.getElementById("result").innerHTML =
+          "<span class='error'>❌ Vui lòng nhập đầy đủ thông tin</span>";
+        return;
+      }
+
+      // FAKE transaction result
+      const fakeHash = "TX_" + Math.random().toString(36).substring(2, 12);
+
+      document.getElementById("result").innerHTML =
+        "<span class='success'>✅ Giao dịch thành công!<br>Hash: " + fakeHash + "</span>";
+    }
+  </script>
+
+</body>
+</html>
